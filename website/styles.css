@@ -1,0 +1,191 @@
+/* * {border: 1px solid red;} */
+
+/* #table{
+    font-size: 8px;
+    height: fit-content;
+    width: 96vw;
+    border-collapse: collapse;
+
+    td{
+        text-align: center;
+        width: 10px;
+        padding: 0;
+    }
+    tr{
+        height: 10px;
+        padding: 0;
+    }
+} */
+
+:root {
+    --black: #000000;
+    --darker-gray: #121212;
+    --dark-gray: #363636;
+    /*above is body text color*/
+    --gray: #727272;
+    --light-gray: #dfdfdf;
+    --lightest-gray: #f2f2f2;
+    --underline: #78c9fe;
+}
+
+html,
+body {
+    margin: 0;
+}
+
+.article-header {
+    display: flex;
+    margin: auto;
+    flex-direction: column;
+    max-width: 92vw;
+    width: 600px;
+    text-align: left;
+    margin-bottom: 30px;
+
+    h2 {
+        font-family: "benton-modern-display";
+        font-weight: 400;
+        font-style: italic;
+        font-size: 80px;
+        color: var(--darker-gray);
+        text-align: center;
+        margin: 35px 0 20px;
+        text-decoration: underline var(--sheets) 7px;
+    }
+
+    h3 {
+        font-family: "franklin-gothic-std", sans-serif;
+        font-weight: 400;
+        font-style: normal;
+        font-size: 15px;
+        color: var(--dark-gray);
+        margin: 0px 0px 10px;
+    }
+
+    h4 {
+        font-family: "nimbus-roman", serif;
+        font-weight: 400;
+        font-style: normal;
+        font-size: 22px;
+        color: var(--dark-gray);
+        margin: 0px;
+    }
+
+    p {
+        font-family: "franklin-gothic-std", sans-serif;
+        font-weight: 400;
+        font-style: normal;
+        font-size: 12px;
+        margin: 1px 0;
+        color: var(--gray);
+    }
+}
+
+.essay {
+    display: flex;
+    flex-direction: column;
+    margin: auto;
+    max-width: 92vw;
+    width: 600px;
+
+    h3 {
+        font-family: "roboto-slab", serif;
+        font-weight: 700;
+        font-style: normal;
+        font-size: 26px;
+        color: var(--darker-gray);
+        margin: 35px 0px 20px 0px;
+    }
+
+    p {
+        font-family: "nimbus-roman", serif;
+        font-weight: 400;
+        font-style: normal;
+        font-size: 22px;
+        margin: 0px 0px 15px 0px;
+        color: var(--dark-gray);
+        line-height: 30px;
+    }
+
+    .end-paragraph {
+        margin: 0px;
+    }
+}
+
+.image-container {
+    margin: 15px 0;
+
+    p {
+        font-family: "franklin-gothic-std", sans-serif;
+        font-weight: 400;
+        font-style: normal;
+        font-size: 15px;
+        color: var(--gray);
+        line-height: 18px;
+    }
+
+    img {
+        display: flex;
+        margin: auto;
+        width: 100%;
+    }
+}
+
+.big-image-container {
+    margin: 15px 0px 30px;
+
+    p {
+        font-family: "franklin-gothic-std", sans-serif;
+        font-weight: 400;
+        font-style: normal;
+        font-size: 15px;
+        text-align: left;
+        width: 1000px;
+        max-width: 90vw;
+        margin: auto;
+        color: var(--gray);
+    }
+
+    img {
+        display: flex;
+        margin: auto;
+        width: 1000px;
+        max-width: 90vw;
+    }
+}
+
+a {
+    color: inherit;
+    text-decoration: underline var(--underline) 2.5px;
+}
+
+hr {
+    border: 1px solid var(--light-gray);
+    width: 100%;
+    margin: 25px auto 25px;
+}
+
+.footer {
+    color: var(--gray);
+    display: flex;
+    flex-direction: column;
+    margin: auto;
+    align-items: center;
+    max-width: 92vw;
+    width: 600px;
+
+    font-family: "franklin-gothic-std", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+    font-size: 12px;
+    text-align: center;
+
+    img {
+        width: 30px;
+        margin-bottom: 8px;
+    }
+
+    p {
+        margin: 2px 0;
+    }
+}
