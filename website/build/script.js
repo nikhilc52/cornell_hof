@@ -1,0 +1,171 @@
+import dataJson from './data.json' with { type: 'json' };
+const table = document.getElementById('table');
+const tableBody = document.getElementById('table-body');
+const xaxis = document.getElementById('xaxis');
+const tooltip = document.getElementById('tooltip');
+const header = document.getElementById('tooltip-header');
+const colorMap = new Map([
+    ['', '#ffffff'],
+    ['1', '#fbeae7'],
+    ['2', '#f5d5d0'],
+    ['3', '#f0c0b9'],
+    ['4', '#e9aba3'],
+    ['5', '#e2968d'],
+    ['6', '#da8177'],
+    ['7', '#d16c61'],
+    ['8', '#c8554b'],
+    ['9', '#be3c34'],
+    ['10', '#b31b1b']
+]);
+const inductedYear = new Set;
+const classOf = new Set;
+// inductee year -> (class of, square)
+const matrix = new Map();
+function parseID(id) {
+    return [Number(id.slice(2, 6)), Number(id.slice(8))];
+}
+for (var i = 1978; i < 2027; i++) {
+    matrix.set(i, new Map);
+    for (var j = 1877; j < 2017; j++) {
+        matrix.get(i)?.set(j, { athletes: [] });
+        classOf.add(j);
+    }
+    inductedYear.add(i);
+}
+for (const e of dataJson.values()) {
+    if (e.class_of === "") {
+        continue;
+    }
+    const currSquare = matrix.get(Number(e.inductee_year)).get(Number(e.class_of));
+    currSquare.athletes.push(e);
+}
+for (const year of [...classOf].sort((a, b) => b - a)) {
+    const cell = xaxis.insertCell();
+    cell.innerHTML = (year % 100).toString().padStart(2, '0');
+    cell.id = 'cO' + year.toString();
+}
+for (const iY of [...inductedYear].sort((a, b) => b - a)) {
+    const row = table.insertRow();
+    row.innerHTML = (iY % 100).toString().padStart(2, '0');
+    row.id = 'iY' + iY.toString();
+    for (const cO of [...classOf].sort((a, b) => b - a)) {
+        const cell = row.insertCell();
+        cell.innerHTML = matrix.get(iY).get(cO).athletes.length > 0 ? matrix.get(iY).get(cO).athletes.length.toString() : '';
+        // cell.style.color = 'white'
+        cell.id = 'iY' + iY.toString() + 'cO' + cO.toString();
+        cell.className = 'iY' + iY.toString() + ' cO' + cO.toString();
+    }
+}
+for (const row of tableBody.children) {
+    if (row.id === 'xaxis') {
+        continue;
+    }
+    for (const cell of row.children) {
+        cell.style.backgroundColor = (parseID(cell.id)[1] > parseID(cell.id)[0]) ? 'black' : 'white';
+    }
+}
+function reset() {
+    filteredMatrix = structuredClone(matrix);
+}
+let filteredMatrix = structuredClone(matrix);
+function filter(predicate) {
+    for (const row of tableBody.children) {
+        if (row.id === 'xaxis') {
+            continue;
+        }
+        for (const cell of row.children) {
+            const sq = filteredMatrix.get(parseID(cell.id)[0]).get(parseID(cell.id)[1]);
+            sq.athletes = sq.athletes.filter(predicate);
+            cell.innerHTML = (sq.athletes.length > 0) ? sq.athletes.length.toString() : '';
+        }
+    }
+}
+function applyGradient() {
+    for (const row of tableBody.children) {
+        if (row.id === 'xaxis') {
+            continue;
+        }
+        for (const cell of row.children) {
+            cell.style.backgroundColor = (parseID(cell.id)[1] > parseID(cell.id)[0]) ? 'black' : colorMap.get(cell.innerHTML);
+        }
+    }
+}
+function setTooltips() {
+    for (const row of tableBody.children) {
+        if (row.id === 'xaxis') {
+            continue;
+        }
+        for (const cell of row.children) {
+            if ((parseID(cell.id)[1] > parseID(cell.id)[0])) {
+                continue;
+            }
+            ;
+            cell.addEventListener('mouseenter', _ => reveal(parseID(cell.id)[0].toString(), parseID(cell.id)[1].toString()));
+            cell.addEventListener('mouseleave', _ => hide(parseID(cell.id)[0].toString(), parseID(cell.id)[1].toString()));
+            cell.addEventListener('click', e => description(e, parseID(cell.id)[0], parseID(cell.id)[1]));
+        }
+    }
+}
+function reveal(iY, cO) {
+    document.getElementById('iY' + iY).style.background = 'yellow';
+    document.getElementById('iY' + iY).style.fontWeight = '600';
+    document.getElementById('cO' + cO).style.background = 'yellow';
+    document.getElementById('cO' + cO).style.fontWeight = '600';
+    for (const elem of document.getElementsByClassName('cO' + cO)) {
+        if (elem.innerHTML === '' && (parseID(elem.id)[1] <= parseID(elem.id)[0])) {
+            elem.style.background = '#f2f2f2';
+        }
+    }
+    for (const elem of document.getElementsByClassName('iY' + iY)) {
+        if (elem.innerHTML === '' && (parseID(elem.id)[1] <= parseID(elem.id)[0])) {
+            elem.style.background = '#f2f2f2';
+        }
+    }
+}
+function hide(iY, cO) {
+    document.getElementById('iY' + iY).style.background = 'white';
+    document.getElementById('iY' + iY).style.fontWeight = '400';
+    document.getElementById('cO' + cO).style.background = 'white';
+    document.getElementById('cO' + cO).style.fontWeight = '400';
+    for (const elem of document.getElementsByClassName('cO' + cO)) {
+        if (elem.innerHTML === '' && (parseID(elem.id)[1] <= parseID(elem.id)[0])) {
+            elem.style.background = 'white';
+        }
+    }
+    for (const elem of document.getElementsByClassName('iY' + iY)) {
+        if (elem.innerHTML === '' && (parseID(elem.id)[1] <= parseID(elem.id)[0])) {
+            elem.style.background = 'white';
+        }
+    }
+}
+function description(e, iY, cO) {
+    header.innerHTML = 'Class of ' + cO + ' | Inducted in ' + iY + ':';
+    const prev = document.getElementsByClassName('tooltip-athletes');
+    while (prev.length > 0) {
+        prev[0].remove();
+    }
+    for (const a of filteredMatrix.get(iY).get(cO).athletes) {
+        const div = document.createElement('div');
+        div.className = 'tooltip-athletes';
+        div.innerHTML = `<a href=${a.link} target='_blank'>` + a.first + ' ' + a.last + '</a> (' + a.sports + ')';
+        tooltip.append(div);
+    }
+    tooltip.style.visibility = 'visible';
+    tooltip.style.left = e.pageX + 'px';
+    tooltip.style.top = e.pageY + 'px';
+}
+const spo = document.getElementById('sport');
+const man = document.getElementById('Man');
+const woman = document.getElementById('Woman');
+const don = document.getElementById('donor');
+const ndon = document.getElementById('non-donor');
+[spo, man, woman, don, ndon].forEach((elem => elem.addEventListener('change', _ => {
+    reset();
+    spo.value === 'All' ? filter(_ => true) : filter(a => a.genderless_sports.includes(spo.value));
+    filter(a => a.gender.includes(man.checked ? 'Man' : 'x') || a.gender.includes(woman.checked ? 'Woman' : 'x'));
+    filter(a => a.donor === (don.checked ? 'TRUE' : 'x') || a.donor === (ndon.checked ? 'FALSE' : 'x'));
+    applyGradient();
+})));
+setTooltips();
+applyGradient();
+// reset()

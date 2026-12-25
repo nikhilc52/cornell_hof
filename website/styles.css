@@ -1,21 +1,6 @@
-/* * {border: 1px solid red;} */
-
-/* #table{
-    font-size: 8px;
-    height: fit-content;
-    width: 96vw;
-    border-collapse: collapse;
-
-    td{
-        text-align: center;
-        width: 10px;
-        padding: 0;
-    }
-    tr{
-        height: 10px;
-        padding: 0;
-    }
-} */
+* {
+    /* border: 1px solid red; */
+}
 
 :root {
     --black: #000000;
@@ -25,12 +10,155 @@
     --gray: #727272;
     --light-gray: #dfdfdf;
     --lightest-gray: #f2f2f2;
-    --underline: #78c9fe;
+    --underline: #B31B1B;
 }
 
 html,
 body {
     margin: 0;
+}
+
+#visualization {
+    display: flex;
+    flex-direction: column;
+    width: 1600px;
+    max-width: 92vw;
+    margin: auto;
+    overflow-x: auto;
+    overflow-y: hidden;
+    font-style: normal;
+    font-family: "franklin-gothic-std", sans-serif;
+    font-weight: 400;
+
+    #title {
+        font-weight: 600;
+        font-size: 24px;
+    }
+
+    #subtitle {
+        font-size: 15px;
+        padding-bottom: 8px;
+    }
+
+    #legend {
+        font-size: 12px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        width: 150px;
+    }
+}
+
+#table {
+    font-size: 8px;
+    border-collapse: collapse;
+    font-family: "franklin-gothic-std", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+    text-align: center;
+    width: 1600px;
+    /* border: 1px solid black; */
+
+    td {
+        width: 10px;
+        padding: 0px;
+    }
+
+    tr {
+        height: 10px;
+        padding: 0px;
+    }
+
+    caption-side: bottom;
+
+    caption {
+        margin: 2px;
+        text-align: left;
+        color: var(--gray);
+        line-height: 18px;
+        margin-bottom: 15px;
+        font-size: 12px;
+    }
+}
+
+#filters {
+    display: flex;
+    justify-content: left;
+    align-items: center;
+    font-size: 15px;
+    font-family: "franklin-gothic-std", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+    height: fit-content;
+    width: 1600px;
+
+    .filter-option {
+        width: 220px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        margin: 0 25px;
+
+        div {
+            padding: 2px;
+            display: flex;
+            align-items: center;
+        }
+
+        hr {
+            border-top: 1px solid var(--light-gray);
+            width: 100px;
+            margin: 5px auto;
+        }
+    }
+
+    .divider {
+        height: 60px;
+        width: 2px;
+        background: #FFFFFF;
+        background: var(--lightest-gray);
+        border-radius: 50px;
+    }
+
+    select {
+        font-family: "franklin-gothic-std", sans-serif;
+        font-size: 15px;
+        text-align: center;
+        width: 200px;
+    }
+}
+
+#tooltip {
+    visibility: hidden;
+    font-family: "franklin-gothic-std", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+    font-size: 10px;
+    background-color: var(--lightest-gray);
+    padding: 8px;
+    border-radius: 10px;
+    border: 1px solid var(--dark-gray);
+    position: absolute;
+    z-index: 10;
+
+    #tooltip-header {
+        font-weight: bold;
+        padding-bottom: 5px;
+        font-size: 12px;
+        border-bottom: 1px solid var(--gray);
+        margin-bottom: 5px;
+        padding-right: 30px;
+    }
+
+    .tooltip-athletes{
+        padding-right: 30px;
+    }
+
+    a {
+        color: var(--underline);
+        text-decoration: underline var(--underline) 1.5px;
+    }
 }
 
 .article-header {
