@@ -41,26 +41,31 @@
                     background: linear-gradient(90deg,rgba(255, 255, 255, 1) 0%, rgba(179, 27, 27, 1) 100%);
                     border: 1px solid black;">
                 </div>
-                <div style="display: flex; justify-content: space-between; width: 120px; padding: 5px 0;">
+                <div style="display: flex; justify-content: space-between; width: 120px; padding-top: 5px;">
                     <div>0</div>
                     <div>10</div>
                 </div>
             </div>
         </div>
 
-        <table id="table">
-            <tbody id="table-body">
-                <tr id="xaxis">
-                    <td></td>
-                </tr>
-            </tbody>
-            <caption>Note: Athletes cannot be inducted before they graduate, hence the black area. This only
-                includes Cornell graduates, there are 40 non-alumni coaches, trainers, and writers who are also Hall
-                of Famers.</caption>
-        </table>
+        <div style="display: flex; justify-content: center; font-size: 15px;">Class of</div>
+
+        <div style="display: flex; align-items: center; width: 1600px;">
+            <div style="transform: rotate(270deg); text-wrap-mode: nowrap; width: 25px;">Inducted in</div>
+            <table id="table">
+                <tbody id="table-body">
+                    <tr id="xaxis">
+                        <td></td>
+                    </tr>
+                </tbody>
+                <caption>Note: Athletes cannot be inducted before they graduate, hence the black area. This only
+                    includes Cornell graduates, there are 40 non-alumni coaches, trainers, and writers who are also Hall
+                    of Famers.</caption>
+            </table>
+        </div>
 
         <div id="filters">
-            <div class="divider"></div>
+            <div class="divider" style="margin-left: 25px;"></div>
             <div class="filter-option">
                 <div><b>Sports</b></div>
                 <hr>
@@ -123,7 +128,7 @@
             <div class="divider"></div>
         </div>
     </div>
-    <div id="tooltip" style="visibility: visible;">
+    <div id="tooltip">
         <div id="tooltip-header">x</div>
         <div id="close" style="position: absolute; right: 8px; top: 8px; cursor: pointer;"><u>close</u>
         </div>

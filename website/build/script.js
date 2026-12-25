@@ -46,12 +46,12 @@ for (const year of [...classOf].sort((a, b) => b - a)) {
 }
 for (const iY of [...inductedYear].sort((a, b) => b - a)) {
     const row = table.insertRow();
-    row.innerHTML = (iY % 100).toString().padStart(2, '0');
-    row.id = 'iY' + iY.toString();
+    const label = row.insertCell();
+    label.innerHTML = (iY % 100).toString().padStart(2, '0');
+    label.id = 'iY' + iY.toString();
     for (const cO of [...classOf].sort((a, b) => b - a)) {
         const cell = row.insertCell();
         cell.innerHTML = matrix.get(iY).get(cO).athletes.length > 0 ? matrix.get(iY).get(cO).athletes.length.toString() : '';
-        // cell.style.color = 'white'
         cell.id = 'iY' + iY.toString() + 'cO' + cO.toString();
         cell.className = 'iY' + iY.toString() + ' cO' + cO.toString();
     }
@@ -61,6 +61,9 @@ for (const row of tableBody.children) {
         continue;
     }
     for (const cell of row.children) {
+        if (cell.id.length === 6) {
+            continue;
+        }
         cell.style.backgroundColor = (parseID(cell.id)[1] > parseID(cell.id)[0]) ? 'black' : 'white';
     }
 }
@@ -74,9 +77,13 @@ function filter(predicate) {
             continue;
         }
         for (const cell of row.children) {
+            if (cell.id.length === 6) {
+                continue;
+            }
             const sq = filteredMatrix.get(parseID(cell.id)[0]).get(parseID(cell.id)[1]);
             sq.athletes = sq.athletes.filter(predicate);
             cell.innerHTML = (sq.athletes.length > 0) ? sq.athletes.length.toString() : '';
+            cell.style.cursor = (sq.athletes.length > 0) ? 'pointer' : 'auto';
         }
     }
 }
@@ -86,6 +93,9 @@ function applyGradient() {
             continue;
         }
         for (const cell of row.children) {
+            if (cell.id.length === 6) {
+                continue;
+            }
             cell.style.backgroundColor = (parseID(cell.id)[1] > parseID(cell.id)[0]) ? 'black' : colorMap.get(cell.innerHTML);
         }
     }
@@ -100,6 +110,9 @@ function setTooltips() {
                 continue;
             }
             ;
+            if (cell.id.length === 6) {
+                continue;
+            }
             cell.addEventListener('mouseenter', _ => reveal(parseID(cell.id)[0].toString(), parseID(cell.id)[1].toString()));
             cell.addEventListener('mouseleave', _ => hide(parseID(cell.id)[0].toString(), parseID(cell.id)[1].toString()));
             cell.addEventListener('click', e => description(e, parseID(cell.id)[0], parseID(cell.id)[1]));
@@ -107,9 +120,9 @@ function setTooltips() {
     }
 }
 function reveal(iY, cO) {
-    document.getElementById('iY' + iY).style.background = 'yellow';
+    document.getElementById('iY' + iY).style.background = '#FDD10A';
     document.getElementById('iY' + iY).style.fontWeight = '600';
-    document.getElementById('cO' + cO).style.background = 'yellow';
+    document.getElementById('cO' + cO).style.background = '#FDD10A';
     document.getElementById('cO' + cO).style.fontWeight = '600';
     for (const elem of document.getElementsByClassName('cO' + cO)) {
         if (elem.innerHTML === '' && (parseID(elem.id)[1] <= parseID(elem.id)[0])) {
@@ -139,6 +152,10 @@ function hide(iY, cO) {
     }
 }
 function description(e, iY, cO) {
+    if (filteredMatrix.get(iY).get(cO).athletes.length === 0) {
+        tooltip.style.visibility = 'hidden';
+        return;
+    }
     header.innerHTML = 'Class of ' + cO + ' | Inducted in ' + iY + ':';
     const prev = document.getElementsByClassName('tooltip-athletes');
     while (prev.length > 0) {
@@ -150,22 +167,29 @@ function description(e, iY, cO) {
         div.innerHTML = `<a href=${a.link} target='_blank'>` + a.first + ' ' + a.last + '</a> (' + a.sports + ')';
         tooltip.append(div);
     }
-    tooltip.style.visibility = 'visible';
-    tooltip.style.left = e.pageX + 'px';
+    if (e.pageX + tooltip.offsetWidth > window.innerWidth) {
+        tooltip.style.left = e.pageX - tooltip.offsetWidth + 'px';
+    }
+    else {
+        tooltip.style.left = e.pageX + 'px';
+    }
     tooltip.style.top = e.pageY + 'px';
+    tooltip.style.visibility = 'visible';
 }
+const close = document.getElementById('close');
+close.addEventListener('click', _ => tooltip.style.visibility = 'hidden');
 const spo = document.getElementById('sport');
 const man = document.getElementById('Man');
 const woman = document.getElementById('Woman');
 const don = document.getElementById('donor');
 const ndon = document.getElementById('non-donor');
-[spo, man, woman, don, ndon].forEach((elem => elem.addEventListener('change', _ => {
+[spo, man, woman, don, ndon].forEach(elem => elem.addEventListener('change', _ => {
     reset();
     spo.value === 'All' ? filter(_ => true) : filter(a => a.genderless_sports.includes(spo.value));
     filter(a => a.gender.includes(man.checked ? 'Man' : 'x') || a.gender.includes(woman.checked ? 'Woman' : 'x'));
     filter(a => a.donor === (don.checked ? 'TRUE' : 'x') || a.donor === (ndon.checked ? 'FALSE' : 'x'));
     applyGradient();
-})));
+}));
+filter(_ => true);
 setTooltips();
 applyGradient();
-// reset()
