@@ -4,21 +4,33 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="In the nearly 50 years since its inception, the 650 Cornellian inductees tell a story of misogyny, corruption, and bias.">
+    <meta name="author" content="Nikhil Chinchalkar">
+    <meta property="og:title" content="The Cornell Athletics Hall of Fame is Broken" />
+    <meta property="og:type" content="website" />
+    <!-- <meta property="og:url" content="" /> -->
+    <!-- <meta property="og:image" content="" /> -->
+    <!-- adobe fonts -->
     <link rel="stylesheet" href="https://use.typekit.net/hso1shf.css">
     <title>The Cornell Athletics Hall of Fame is Broken</title>
-    <link rel="icon" type="image/png" href="website/thumb.svg">
+    <link rel="icon" type="image/png" href="website/thumb.png">
     <link rel="stylesheet" href="website/styles.css">
 </head>
 
 <body>
+    <div id="gradient"></div>
+    <div id="header-image">
+        <img src="./website/header.png">
+    </div>
+
     <div class="article-header">
-        <h2>The Cornell Athletics Hall of Fame is Broken</h2>
-        <!-- <h4>Description.</h4> -->
+        <h2>The Cornell Athletics Hall of Fame is <span style="color: rgba(179, 27, 27, 1);">Broken</span></h2>
         <hr style="margin: 15px auto;">
         <h3>All content written, coded, and arranged by <a href="https://nikhilchinchalkar.com/" target="_blank">
-                Nikhil Chinchalkar</a></h3>
+                Nikhil Chinchalkar</a>. Cover art by Sarah Wilfred, Amanda Linnertz, and Adam Agata.</h3>
         <p>No Generative AI was used in the making of this project.</p>
-        <p>December 23, 2026</p>
+        <p>December 25, 2026</p>
     </div>
 
     <div id="visualization">
@@ -58,9 +70,24 @@
                         <td></td>
                     </tr>
                 </tbody>
-                <caption>Note: Athletes cannot be inducted before they graduate, hence the black area. This only
-                    includes Cornell graduates, there are 40 non-alumni coaches, trainers, and writers who are also Hall
-                    of Famers.</caption>
+                <caption>
+                    <div style="display: flex;">
+                        <div style="width: 70%;">
+                            Note: Athletes cannot be inducted before they graduate, hence the black area. This only
+                            includes Cornell graduates, there are 40 non-alumni coaches, trainers, and writers who are
+                            also
+                            Hall
+                            of Famers.
+                        </div>
+                        <div style="text-align: right; width: 30%;">
+                            Data: <a href="https://cornellbigred.com/honors/hall-of-fame" target="_blank">Cornell
+                                Athletics
+                                Hall of Fame</a> | Inspiration: <a href="https://nflscorigami.com/"
+                                target="_blank">Scorigami</a>
+                        </div>
+                    </div>
+
+                </caption>
             </table>
         </div>
 
@@ -107,10 +134,10 @@
                 <div><b>Gender</b></div>
                 <hr>
                 <div>
-                    <input type="checkbox" id="Man" checked>
-                    <label for="Man" style="padding-right: 20px;">Men</label>
-                    <input type="checkbox" id="Woman" checked>
-                    <label for="Woman">Women</label>
+                    <input type="checkbox" id="man" checked>
+                    <label for="man" style="padding-right: 20px;">Men</label>
+                    <input type="checkbox" id="woman" checked>
+                    <label for="woman">Women</label>
                 </div>
             </div>
             <div class="divider"></div>
@@ -135,11 +162,12 @@
     </div>
 
     <div class="essay">
-        <h3>The Cornell Athletics Hall of Fame is Broken</h3>
+        <h3 style="margin-top: 30px;">The Cornell Athletics Hall of Fame is Broken</h3>
         <p>
-            The Cornell Athletics Hall of Fame was created in 1978, to honor the “achievements of the college's
+            The Cornell Athletics Hall of Fame was created in 1978, to honor the &ldquo;achievements of the
+            college&rsquo;s
             outstanding individual student-athletes, coaches and supporters who have enhanced and reinforced the
-            University's commitment to athletic excellence."
+            University&rsquo;s commitment to athletic excellence.&rdquo;
         </p>
 
         <p class="end-paragraph">In the nearly 50 years since its inception, the 650 Cornellian inductees tell a
@@ -162,7 +190,8 @@
         <img src="plots/sport.png">
 
         <p style="margin-top: 8px;">
-            Note: "Special Category" denotes a donor, coach, or athletic director. Overlaps between categories may
+            Note: &ldquo;Special Category&rdquo; denotes a donor, coach, or athletic director. Overlaps between
+            categories may
             make
             bars sum to over 690.
         </p>
@@ -202,7 +231,7 @@
                 2012</a>.
         </p>
 
-        <p class="end-paragraph">
+        <p>
             One of the more biased sports -- “Special Category” -- isn’t a sport at all. Instead, the category is
             reserved for miscellaneous contributors to Cornell sports, ranging from coaches and trainers to sports
             writers and photographers. Most notably, though, donors make up a decent amount of those within the
@@ -212,6 +241,7 @@
 
         <div class="image-container">
             <img src="plots/donor.png" style="width: 280px;">
+            <p style="width: 300px; margin: auto;">Note: Donors are defined as people whose Hall of Fame bio mentions donations to Cornell.</p>
         </div>
 
         <p>
@@ -303,7 +333,7 @@
                 repository.</a></p>
         <p>All content written, coded, and arranged by <a href="https://nikhilchinchalkar.com/" target="_blank">
                 Nikhil Chinchalkar.</a></p>
-        <p>December 23, 2026</p>
+        <p>December 25, 2026</p>
         <a href="https://nikhilchinchalkar.com/" target="_blank"><img src="website/lotus.webp"></a>
     </div>
 </body>

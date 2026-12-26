@@ -1,9 +1,11 @@
 import dataJson from './data.json' with { type: 'json' };
+// get core elements
 const table = document.getElementById('table');
 const tableBody = document.getElementById('table-body');
 const xaxis = document.getElementById('xaxis');
 const tooltip = document.getElementById('tooltip');
 const header = document.getElementById('tooltip-header');
+// color scale in accordance with the legend gradient
 const colorMap = new Map([
     ['', '#ffffff'],
     ['1', '#fbeae7'],
@@ -19,74 +21,95 @@ const colorMap = new Map([
 ]);
 const inductedYear = new Set;
 const classOf = new Set;
-// inductee year -> (class of, square)
+// inductee year -> (class of, athlete[])
 const matrix = new Map();
+// parses a table cell into "inducted in" and "class of" numbers
 function parseID(id) {
     return [Number(id.slice(2, 6)), Number(id.slice(8))];
 }
+// set the matrix with empty arrays everywhere
 for (var i = 1978; i < 2027; i++) {
     matrix.set(i, new Map);
     for (var j = 1877; j < 2017; j++) {
-        matrix.get(i)?.set(j, { athletes: [] });
+        matrix.get(i).set(j, { athletes: [] });
         classOf.add(j);
     }
     inductedYear.add(i);
 }
+// add athletes to matrix
 for (const e of dataJson.values()) {
+    // dont add non cornell grads
     if (e.class_of === "") {
         continue;
     }
     const currSquare = matrix.get(Number(e.inductee_year)).get(Number(e.class_of));
     currSquare.athletes.push(e);
 }
+// go through each class of, in descending order
 for (const year of [...classOf].sort((a, b) => b - a)) {
+    // insert a cell in the xaxis row, with corresponding id and text
     const cell = xaxis.insertCell();
     cell.innerHTML = (year % 100).toString().padStart(2, '0');
     cell.id = 'cO' + year.toString();
 }
+// go through each inducted year, in descending order
 for (const iY of [...inductedYear].sort((a, b) => b - a)) {
+    // insert a row and a leading cell with the row label
     const row = table.insertRow();
     const label = row.insertCell();
     label.innerHTML = (iY % 100).toString().padStart(2, '0');
     label.id = 'iY' + iY.toString();
+    // for each class of, insert a cell with an id and a class name
     for (const cO of [...classOf].sort((a, b) => b - a)) {
         const cell = row.insertCell();
-        cell.innerHTML = matrix.get(iY).get(cO).athletes.length > 0 ? matrix.get(iY).get(cO).athletes.length.toString() : '';
         cell.id = 'iY' + iY.toString() + 'cO' + cO.toString();
         cell.className = 'iY' + iY.toString() + ' cO' + cO.toString();
     }
 }
+// for each row in the table
 for (const row of tableBody.children) {
+    // outside of the xaxis
     if (row.id === 'xaxis') {
         continue;
     }
+    // for every cell in that row
     for (const cell of row.children) {
+        // if the cell id is length 6, then its a axis label
         if (cell.id.length === 6) {
             continue;
         }
+        // otherwise, make the background color black if combo not possible
         cell.style.backgroundColor = (parseID(cell.id)[1] > parseID(cell.id)[0]) ? 'black' : 'white';
     }
 }
+// filtered matrix stores the state of the chart
+let filteredMatrix = structuredClone(matrix);
+// reset helper which clones the original matrix to reset the chart
 function reset() {
     filteredMatrix = structuredClone(matrix);
 }
-let filteredMatrix = structuredClone(matrix);
+// filter based on a predicate on athletes
 function filter(predicate) {
     for (const row of tableBody.children) {
         if (row.id === 'xaxis') {
             continue;
         }
         for (const cell of row.children) {
+            // if the cell id is length 6, then its a axis label
             if (cell.id.length === 6) {
                 continue;
             }
+            // get the filtered athletes in each square
             const sq = filteredMatrix.get(parseID(cell.id)[0]).get(parseID(cell.id)[1]);
+            // filter them, and update the filteredMatrix
             sq.athletes = sq.athletes.filter(predicate);
+            // set the cell styles accordingly
             cell.innerHTML = (sq.athletes.length > 0) ? sq.athletes.length.toString() : '';
             cell.style.cursor = (sq.athletes.length > 0) ? 'pointer' : 'auto';
         }
     }
 }
+// apply the color scale to the table
 function applyGradient() {
     for (const row of tableBody.children) {
         if (row.id === 'xaxis') {
@@ -100,6 +123,7 @@ function applyGradient() {
         }
     }
 }
+// add tooltip listeners to data cells
 function setTooltips() {
     for (const row of tableBody.children) {
         if (row.id === 'xaxis') {
@@ -113,28 +137,34 @@ function setTooltips() {
             if (cell.id.length === 6) {
                 continue;
             }
+            // add listeners based on entering/leaving/clicking
             cell.addEventListener('mouseenter', _ => reveal(parseID(cell.id)[0].toString(), parseID(cell.id)[1].toString()));
             cell.addEventListener('mouseleave', _ => hide(parseID(cell.id)[0].toString(), parseID(cell.id)[1].toString()));
             cell.addEventListener('click', e => description(e, parseID(cell.id)[0], parseID(cell.id)[1]));
         }
     }
 }
+// reveals the particular inducted year / class of
 function reveal(iY, cO) {
+    // change labels appropriately
     document.getElementById('iY' + iY).style.background = '#FDD10A';
     document.getElementById('iY' + iY).style.fontWeight = '600';
     document.getElementById('cO' + cO).style.background = '#FDD10A';
     document.getElementById('cO' + cO).style.fontWeight = '600';
+    // for all the items in the column, if they are empty and non-blacked out
     for (const elem of document.getElementsByClassName('cO' + cO)) {
         if (elem.innerHTML === '' && (parseID(elem.id)[1] <= parseID(elem.id)[0])) {
             elem.style.background = '#f2f2f2';
         }
     }
+    // for all the items in the row, if they are empty and non-blacked out
     for (const elem of document.getElementsByClassName('iY' + iY)) {
         if (elem.innerHTML === '' && (parseID(elem.id)[1] <= parseID(elem.id)[0])) {
             elem.style.background = '#f2f2f2';
         }
     }
 }
+// hide the particular inducted year / class of (opposite of above)
 function hide(iY, cO) {
     document.getElementById('iY' + iY).style.background = 'white';
     document.getElementById('iY' + iY).style.fontWeight = '400';
@@ -151,22 +181,28 @@ function hide(iY, cO) {
         }
     }
 }
+// show the description tooltip for a click event
 function description(e, iY, cO) {
+    // if clicking on an empty square, hide and return
     if (filteredMatrix.get(iY).get(cO).athletes.length === 0) {
         tooltip.style.visibility = 'hidden';
         return;
     }
     header.innerHTML = 'Class of ' + cO + ' | Inducted in ' + iY + ':';
+    // remove previous athletes
     const prev = document.getElementsByClassName('tooltip-athletes');
     while (prev.length > 0) {
         prev[0].remove();
     }
+    // for each of the currently filtered athletes
     for (const a of filteredMatrix.get(iY).get(cO).athletes) {
+        // make a div with the appropriate class and append it to the tooltip container
         const div = document.createElement('div');
         div.className = 'tooltip-athletes';
         div.innerHTML = `<a href=${a.link} target='_blank'>` + a.first + ' ' + a.last + '</a> (' + a.sports + ')';
         tooltip.append(div);
     }
+    // if the tooltip will overflow off the screen, then place it to the left
     if (e.pageX + tooltip.offsetWidth > window.innerWidth) {
         tooltip.style.left = e.pageX - tooltip.offsetWidth + 'px';
     }
@@ -176,20 +212,29 @@ function description(e, iY, cO) {
     tooltip.style.top = e.pageY + 'px';
     tooltip.style.visibility = 'visible';
 }
+// close button should hide the tooltip
 const close = document.getElementById('close');
 close.addEventListener('click', _ => tooltip.style.visibility = 'hidden');
+// get all the filter elements
 const spo = document.getElementById('sport');
-const man = document.getElementById('Man');
-const woman = document.getElementById('Woman');
+const man = document.getElementById('man');
+const woman = document.getElementById('woman');
 const don = document.getElementById('donor');
 const ndon = document.getElementById('non-donor');
+// if each filter element changes
 [spo, man, woman, don, ndon].forEach(elem => elem.addEventListener('change', _ => {
+    // reset the filteredMatrix
     reset();
+    // then apply the filter to sport
     spo.value === 'All' ? filter(_ => true) : filter(a => a.genderless_sports.includes(spo.value));
+    // and apply the filter to gender/donor (condition on 'x' will be false if that box is unchecked)
     filter(a => a.gender.includes(man.checked ? 'Man' : 'x') || a.gender.includes(woman.checked ? 'Woman' : 'x'));
     filter(a => a.donor === (don.checked ? 'TRUE' : 'x') || a.donor === (ndon.checked ? 'FALSE' : 'x'));
+    // apply the color gradient
     applyGradient();
 }));
+reset();
+// filter to update text to show all
 filter(_ => true);
 setTooltips();
 applyGradient();
