@@ -219,8 +219,16 @@ function description(e: Event, iY: number, cO: number) {
     }
     // if the tooltip will overflow off the screen, then place it to the left
     if ((e as MouseEvent).pageX + tooltip.offsetWidth > window.innerWidth) {
-        tooltip.style.left = (e as MouseEvent).pageX - tooltip.offsetWidth + 'px'
+        // if the tooltip will overflow off to the right as well, then place it in the middle
+        if ((e as MouseEvent).pageX - tooltip.offsetWidth < 0) {
+            tooltip.style.left = (e as MouseEvent).pageX - (tooltip.offsetWidth / 2) + 'px'
+        }
+        // otherwise place it to the right
+        else {
+            tooltip.style.left = (e as MouseEvent).pageX - tooltip.offsetWidth + 'px'
+        }
     }
+    // or just place it normally
     else {
         tooltip.style.left = (e as MouseEvent).pageX + 'px'
     }
@@ -231,6 +239,7 @@ function description(e: Event, iY: number, cO: number) {
 // close button should hide the tooltip
 const close = document.getElementById('close')!
 close.addEventListener('click', _ => tooltip.style.visibility = 'hidden')
+window.addEventListener('resize', _ => tooltip.style.visibility = 'hidden')
 
 // get all the filter elements
 const spo = document.getElementById('sport')! as HTMLSelectElement
