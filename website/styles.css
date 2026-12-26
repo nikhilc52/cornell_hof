@@ -146,7 +146,7 @@ body {
     z-index: 10;
 
     #tooltip-header {
-        font-weight: bold;
+        font-weight: 600;
         font-size: 12px;
         padding-bottom: 5px;
         padding-right: 30px;
@@ -217,8 +217,8 @@ body {
 
     h2 {
         font-family: "benton-modern-display";
-        font-weight: 400;
-        font-style: italic;
+        font-weight: 700;
+        font-style: normal;
         font-size: 80px;
         color: var(--darker-gray);
         text-align: center;
