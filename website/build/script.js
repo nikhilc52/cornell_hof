@@ -105,6 +105,10 @@ function filter(predicate) {
             sq.athletes = sq.athletes.filter(predicate);
             // set the cell styles accordingly
             cell.innerHTML = (sq.athletes.length > 0) ? sq.athletes.length.toString() : '';
+            // add contrast with text/background color
+            if (sq.athletes.length >= 7) {
+                cell.style.color = 'white';
+            }
             cell.style.cursor = (sq.athletes.length > 0) ? 'pointer' : 'auto';
         }
     }

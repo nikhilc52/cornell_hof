@@ -129,6 +129,10 @@ function filter(predicate: ((v: athlete) => boolean)) {
             sq.athletes = sq.athletes.filter(predicate);
             // set the cell styles accordingly
             cell.innerHTML = (sq.athletes.length > 0) ? sq.athletes.length.toString() : '';
+            // add contrast with text/background color
+            if (sq.athletes.length >= 7) {
+                (cell as HTMLElement).style.color = 'white'
+            }
             (cell as HTMLElement).style.cursor = (sq.athletes.length > 0) ? 'pointer' : 'auto';
         }
     }

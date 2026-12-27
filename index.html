@@ -18,10 +18,18 @@
     <link rel="stylesheet" href="website/styles.css">
 </head>
 
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PZGZB999"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+
 <body>
     <div id="gradient"></div>
     <div id="header-image">
-        <img src="./website/webp/header.webp">
+        <img src="./website/webp/header.webp" fetchpriority="high"
+            alt="An image displaying sketches of several Hall of Fame inductees against a black background.">
     </div>
 
     <div class="article-header">
@@ -97,7 +105,7 @@
                 <div><b>Sports</b></div>
                 <hr>
                 <div>
-                    <select id="sport">
+                    <select aria-label="Sport" id="sport">
                         <option value="All" style="font-weight: 600;">All Sports</option>
                         <option value="Baseball">Baseball</option>
                         <option value="Basketball">Basketball</option>
@@ -187,7 +195,8 @@
     </div>
 
     <div class="big-image-container">
-        <img src="./plots/webp/sport.webp">
+        <img src="./plots/webp/sport.webp"
+            alt="A bar chart showing the number of inductees in the Hall of Fame by sport. Each bar is split into two categories: men and women.">
 
         <p style="margin-top: 8px;">
             Note: &ldquo;Special Category&rdquo; denotes a donor, coach, or athletic director. Overlaps between
@@ -216,7 +225,8 @@
     </div>
 
     <div class="big-image-container">
-        <img src="./plots/webp/gender.webp">
+        <img src="./plots/webp/gender.webp"
+            alt="A scatter plot showing the percentage of women in the Hall of Fame, over time. The trend line shows a positive slope.">
 
         <p style="margin-top: 8px;">
             Note: Gender classification is determined by sport and gender pronouns.
@@ -240,7 +250,8 @@
         </p>
 
         <div class="image-container">
-            <img src="./plots/webp/donor.webp" style="width: 280px;">
+            <img src="./plots/webp/donor.webp" style="width: 280px;"
+                alt="A two by two matrix showing the number of people in the Hall of Fame who are/aren't a 'Special Category' inductee, split by whether or not they are a donor.">
             <p style="width: 300px; margin: auto;">Note: Donors are defined as people whose Hall of Fame bio mentions
                 donations to Cornell.</p>
         </div>
@@ -284,7 +295,8 @@
     </div>
 
     <div class="big-image-container">
-        <img src="./plots/webp/wait.webp">
+        <img src="./plots/webp/wait.webp"
+            alt="A scatter plot showing the average wait time (between graduation and induction) for inductees, over time. The trend line shows a negative slope.">
 
         <p style="margin-top: 8px;">
             Note: Only includes Cornell graduates, there are 40 non-alumni coaches, trainers, and donors who are
@@ -349,7 +361,8 @@
         <p>All content written, coded, and arranged by <a href="https://nikhilchinchalkar.com/" target="_blank">
                 Nikhil Chinchalkar.</a></p>
         <p>December 25, 2026</p>
-        <a href="https://nikhilchinchalkar.com/" target="_blank"><img src="./website/webp/lotus.webp"></a>
+        <a aria-label="View more of my work..." href="https://nikhilchinchalkar.com/" target="_blank"><img
+                src="./website/webp/lotus.webp" alt="My logo, a lotus."></a>
     </div>
 </body>
 
